@@ -1,0 +1,18 @@
+services:
+  openproject:
+    image: openproject/openproject:16.3
+    container_name: openproject
+    ports:
+      - "8080:80"
+    env_file:
+      - .env
+    volumes:
+      - pgdata:/var/openproject/pgdata
+      - stroage-data:/var/openproject/assets
+      - ./enterprise_token.rb:/app/app/models/enterprise_token.rb:ro
+    restart: unless-stopped
+
+
+volumes:
+  pgdata:
+  stroage-data: 
